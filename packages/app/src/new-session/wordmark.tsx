@@ -10,7 +10,6 @@ import {
   selectWordmarkFlatVisible,
   selectWordmarkGrip,
   selectWordmarkLifted,
-  selectWordmarkLodger,
   type WordmarkEvent,
   type WordmarkState,
 } from "./wordmark-machine"
@@ -159,8 +158,6 @@ export function NewSessionWordmark(props: {
   play?: boolean
   sound?: () => boolean
 }) {
-  let box!: HTMLDivElement
-
   // AI Studio: the OpenCode glyph wordmark and its lodger easter egg are replaced by a static
   // text lockup. The animated lodger is no longer mounted, so no wordmark events are emitted.
   return (
@@ -170,10 +167,7 @@ export function NewSessionWordmark(props: {
       class="pointer-events-none mx-auto w-full max-w-[720px] text-v2-background-bg-inverse"
     >
       <div
-        ref={(el) => {
-          box = el
-          props.ref(el)
-        }}
+        ref={props.ref}
         data-slot="wordmark-box"
         class="relative mx-auto aspect-[234/42] w-4/5"
       >
@@ -204,7 +198,7 @@ export function NewSessionWordmark(props: {
  * out on a stretchy neck; pull far enough and that pin triggers an elastic 3D pull-wave across the wordmark.
  * Dragging the lodger back into the "e" hole reels all the pins back into the flat wordmark.
  */
-function WordmarkLodger(props: {
+export function WordmarkLodger(props: {
   box: HTMLDivElement
   sound: () => boolean
   state: Accessor<WordmarkState>

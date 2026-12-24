@@ -179,7 +179,6 @@ function RootSettings() {
     return entry && serverPagesConnection(entry.availability)
   })
 
-  const prefetchWorkspaces = useWorkspacesPrefetch(reachable)
   const activeDirectory = useSettingsDirectory(reachable)
   createEffect(() => {
     const view = surface.view()
@@ -207,7 +206,6 @@ function RootSettings() {
           ...serverTabs.map((item) => ({
             ...item,
             label: language.t(item.label),
-            onPrefetch: item.value === "workspaces" ? prefetchWorkspaces : undefined,
           })),
           {
             value: "servers",
