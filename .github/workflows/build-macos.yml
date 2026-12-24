@@ -83,5 +83,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: AI-Studio-mac
-          path: artifacts/*/AI-Studio-mac-*.{zip,dmg}
+          path: |
+            artifacts/*/AI-Studio-mac-*.zip
+            artifacts/*/AI-Studio-mac-*.dmg
           if-no-files-found: error
