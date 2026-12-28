@@ -1,89 +1,83 @@
 name: Build AI Studio for macOS
 
 # Manual build of the portable macOS app (unsigned, ad-hoc signed in the job).
+# Each architecture is built on a native GitHub-hosted macOS runner:
+#   arm64 -> macos-15 (Apple Silicon)
+#   x64   -> macos-15-intel (Intel)
 # Produces AI-Studio-mac-<arch>.zip and .dmg artifacts; no Apple Developer
 # certificate or notarization is used, so Gatekeeper will warn on first launch
 # (right-click > Open, or: xattr -dr com.apple.quarantine "AI Studio.app").
-#
-# Both arm64 and x64 are cross-built on one Intel macOS runner: GitHub-hosted
-# arm64 macOS runners are not available to private repositories.
 on:
   workflow_dispatch:
 
 jobs:
   build:
-    runs-on: macos-15-intel
-    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - arch: arm64
+            runner: macos-15
+            target: darwin-arm64
+            cli_flags: --single
+          - arch: x64
+            runner: macos-15-intel
+            target: darwin-x64
+            cli_flags: --single --baseline
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 120
     env:
       OPENCODE_CHANNEL: dev
+      OPENCODE_TARGET: ${{ matrix.target }}
     steps:
       - name: Check out
         uses: actions/checkout@v4
+
+      - name: Show runner info
+        run: uname -a && sw_vers
 
       - name: Set up Bun
         uses: oven-sh/setup-bun@v2
         with:
           bun-version: 1.4.4
 
-      - name: Install dependencies (both macOS arches)
-        run: bun install --os=darwin --cpu='*'
+      - name: Install dependencies
+        run: bun install
 
-      - name: Build bundled CLI (arm64)
+      - name: Build bundled CLI
         working-directory: packages/cli
-        env:
-          OPENCODE_TARGET: darwin-arm64
-        run: bun run build -- --skip-web-ui --outdir=dist-arm64
+        run: bun run build -- ${{ matrix.cli_flags }} --skip-web-ui
 
-      - name: Build bundled CLI (x64 baseline)
-        working-directory: packages/cli
-        env:
-          OPENCODE_TARGET: darwin-x64-baseline
-        run: bun run build -- --skip-web-ui --outdir=dist-x64
-
-      - name: Assemble CLI dist
-        working-directory: packages/cli
-        run: |
-          set -euo pipefail
-          mkdir -p dist
-          cp -R dist-arm64/cli-darwin-arm64 dist/
-          cp -R dist-x64/cli-darwin-x64-baseline dist/
-          rm -rf dist-arm64 dist-x64
-          ls -la dist
-
-      - name: Build desktop app, package, ad-hoc sign and archive
+      - name: Build desktop app
         working-directory: packages/desktop
         env:
           NODE_OPTIONS: --max-old-space-size=4096
+        run: bun run build
+
+      - name: Package .app
+        working-directory: packages/desktop
+        env:
           CSC_IDENTITY_AUTO_DISCOVERY: "false"
+        run: bun run pack
+
+      - name: Ad-hoc sign and archive
         run: |
           set -euo pipefail
-          for spec in "arm64:darwin-arm64" "x64:darwin-x64"; do
-            arch="${spec%%:*}"
-            target="${spec#*:}"
-            echo "::group::desktop $arch ($target)"
-            OPENCODE_TARGET="$target" bun run build
-            OPENCODE_TARGET="$target" bun run pack
-
-            out="../../artifacts/$arch"
-            mkdir -p "$out/extract"
-            cp "../../dist/desktop/opencode-desktop-mac-$arch.app.tar" "$out/"
-            tar -xf "$out/opencode-desktop-mac-$arch.app.tar" -C "$out/extract"
-            app="$(find "$out/extract" -maxdepth 1 -name '*.app' -print -quit)"
-            echo "app: $app"
-            codesign --force --deep --sign - "$app"
-            codesign --verify --deep --strict --verbose=2 "$app"
-            ditto -c -k --keepParent "$app" "$out/AI-Studio-mac-$arch.zip"
-            hdiutil create -volname "AI Studio" -srcfolder "$app" -ov -format UDZO "$out/AI-Studio-mac-$arch.dmg"
-            rm -rf "$out/extract" "$out/opencode-desktop-mac-$arch.app.tar"
-            echo "::endgroup::"
-          done
-          ls -laR ../../artifacts
+          TAR="dist/desktop/opencode-desktop-mac-${{ matrix.arch }}.app.tar"
+          ls -la dist/desktop
+          mkdir -p signed
+          tar -xf "$TAR" -C signed
+          APP="$(find signed -maxdepth 1 -name '*.app' -print -quit)"
+          echo "app: $APP"
+          codesign --force --deep --sign - "$APP"
+          codesign --verify --deep --strict --verbose=2 "$APP"
+          mkdir -p artifacts
+          ditto -c -k --keepParent "$APP" "artifacts/AI-Studio-mac-${{ matrix.arch }}.zip"
+          hdiutil create -volname "AI Studio" -srcfolder "$APP" -ov -format UDZO "artifacts/AI-Studio-mac-${{ matrix.arch }}.dmg"
 
       - name: Upload artifacts
         uses: actions/upload-artifact@v4
         with:
-          name: AI-Studio-mac
-          path: |
-            artifacts/*/AI-Studio-mac-*.zip
-            artifacts/*/AI-Studio-mac-*.dmg
+          name: AI-Studio-mac-${{ matrix.arch }}
+          path: artifacts/*
           if-no-files-found: error
