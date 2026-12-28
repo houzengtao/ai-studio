@@ -1,124 +1,62 @@
 # AI Studio
 
-> **直接下載使用（免安裝）→ [Releases · v2.4.4](https://github.com/houzengtao/ai-studio/releases/latest)**
->
-> - Windows x64：`AI-Studio-2.4.4-win-x64-portable.zip`（解壓後執行 `AI Studio.exe`）
-> - macOS Apple Silicon：`AI-Studio-mac-arm64.dmg`
-> - macOS Intel：`AI-Studio-mac-x64.dmg`
+**AI Studio** 是以 [OpenCode](https://github.com/anomalyco/opencode)（MIT 授權）為基礎改造的桌面 AI 編程助手，已改用 AI Studio 名稱與香港浸會大學（HKBU）標誌，免安裝、開箱即用。
+
+> **直接下載使用 → [Releases · 最新版本](https://github.com/houzengtao/ai-studio/releases/latest)**
+
+## 下載
+
+| 平台 | 檔案 | 說明 |
+| --- | --- | --- |
+| Windows x64 | `AI-Studio-2.4.4-win-x64-portable.zip` | 解壓後直接執行 `AI Studio.exe`，免安裝 |
+| macOS Apple Silicon | `AI-Studio-mac-arm64.dmg` / `.zip` | M1 / M2 / M3 / M4 晶片 |
+| macOS Intel | `AI-Studio-mac-x64.dmg` / `.zip` | Intel 晶片 |
+
+下載頁：<https://github.com/houzengtao/ai-studio/releases/latest>
+
+### 首次啟動提示
+
+- **Windows**：若 SmartScreen 提示「Windows 已保護您的電腦」，點「更多資訊」→「仍要執行」。
+- **macOS**：本版為 ad-hoc 簽名、未經 Apple 公證，首次開啟請右鍵 →「打開」；或於終端機執行：
+
+  ```bash
+  xattr -dr com.apple.quarantine "/Applications/AI Studio.app"
+  ```
+
+## 特點
+
+- 保留 OpenCode 完整的 AI 編程能力：對話、程式碼編輯、終端、檔案操作、多模型供應商
+- 介面與品牌改為 **AI Studio**（視窗標題、圖示、背景圖文字均為 AI Studio / HKBU）
+- **已移除自動更新與賬戶登入**，不會自動連網更新，亦無需登入即可使用
+- 介面精簡：設定只保留常用項目；主頁「Help」改為「About」，顯示技術支持資訊
+  - 技術支持：Tom HOU
+  - 網址：<https://blog.hwzngroup.org>
+  - 聯繫方式：<houzengtao2021@gmail.com> / <tomhou@hkbu.edu.hk>
+- 支援 Windows x64 與 macOS（Apple Silicon / Intel）
+
+## 系統要求
+
+- Windows 10 / 11（x64）
+- macOS 13.0 或以上（arm64 或 x64）
+
+## 授權
+
+本項目以 **MIT License** 發佈，詳見 [LICENSE](LICENSE)。
+
+本軟件衍生自 OpenCode（Copyright (c) 2025 opencode，MIT License）；AI Studio 的修改部分同樣以 MIT License 授權。
 
 ---
 
-<p align="center">
-  <a href="https://opencode.ai">
-    <picture>
-      <source srcset=".github/assets/logo-ornate-dark.svg" media="(prefers-color-scheme: dark)">
-      <source srcset=".github/assets/logo-ornate-light.svg" media="(prefers-color-scheme: light)">
-      <img src=".github/assets/logo-ornate-light.svg" alt="OpenCode logo">
-    </picture>
-  </a>
-</p>
-<p align="center">The open source AI coding agent.</p>
-<p align="center">
-  <a href="https://opencode.ai/discord"><img alt="Discord" src="https://img.shields.io/discord/1391832426048651334?style=flat-square&label=discord" /></a>
-  <a href="https://www.npmjs.com/package/@opencode/cli"><img alt="npm" src="https://img.shields.io/npm/v/@opencode/cli?style=flat-square" /></a>
-  <a href="https://github.com/anomalyco/opencode/actions/workflows/release.yml"><img alt="Build status" src="https://img.shields.io/github/actions/workflow/status/anomalyco/opencode/release.yml?style=flat-square&branch=dev" /></a>
-</p>
+## English
 
-<p align="center">
-  <a href="README.md">English</a> |
-  <a href="README.zh.md">简体中文</a> |
-  <a href="README.zht.md">繁體中文</a> |
-  <a href="README.ko.md">한국어</a> |
-  <a href="README.de.md">Deutsch</a> |
-  <a href="README.es.md">Español</a> |
-  <a href="README.fr.md">Français</a> |
-  <a href="README.it.md">Italiano</a> |
-  <a href="README.da.md">Dansk</a> |
-  <a href="README.ja.md">日本語</a> |
-  <a href="README.pl.md">Polski</a> |
-  <a href="README.ru.md">Русский</a> |
-  <a href="README.bs.md">Bosanski</a> |
-  <a href="README.ar.md">العربية</a> |
-  <a href="README.no.md">Norsk</a> |
-  <a href="README.br.md">Português (Brasil)</a> |
-  <a href="README.th.md">ไทย</a> |
-  <a href="README.tr.md">Türkçe</a> |
-  <a href="README.uk.md">Українська</a> |
-  <a href="README.bn.md">বাংলা</a> |
-  <a href="README.gr.md">Ελληνικά</a> |
-  <a href="README.vi.md">Tiếng Việt</a>
-</p>
+**AI Studio** is a desktop AI coding assistant forked from [OpenCode](https://github.com/anomalyco/opencode) (MIT), rebranded with HKBU identity. Auto-update and account sign-in have been removed.
 
-[![OpenCode Terminal UI](services/site/public/v1/docs/assets/lander/screenshot.png)](https://opencode.ai)
+Download the ready-to-use builds from the [latest release](https://github.com/houzengtao/ai-studio/releases/latest):
 
----
+- Windows x64 (portable): `AI-Studio-2.4.4-win-x64-portable.zip` — unzip and run `AI Studio.exe`
+- macOS Apple Silicon: `AI-Studio-mac-arm64.dmg` / `.zip`
+- macOS Intel: `AI-Studio-mac-x64.dmg` / `.zip`
 
-### Installation
+The macOS builds are ad-hoc signed and not notarized; right-click → Open on first launch, or run `xattr -dr com.apple.quarantine "/Applications/AI Studio.app"`.
 
-```bash
-# YOLO
-curl -fsSL https://opencode.ai/v2/install | bash
-
-# Package managers
-npm i -g @opencode/cli@latest      # or bun/pnpm/yarn
-brew install anomalyco/tap/opencode-v2 # macOS and Linux (recommended, always up to date)
-brew install opencode              # macOS and Linux (official brew formula, updated less)
-sudo pacman -S opencode            # Arch Linux (Stable)
-paru -S opencode-beta              # Arch Linux (Latest from AUR)
-mise use -g opencode               # Any OS
-nix run github:anomalyco/opencode  # Nix
-```
-
-> [!TIP]
-> Remove versions older than 0.1.x before installing.
-
-### Desktop App (BETA)
-
-OpenCode is also available as a desktop application. Download it from [opencode.ai/download](https://opencode.ai/download).
-
-| Platform              | Download                           |
-| --------------------- | ---------------------------------- |
-| macOS (Apple Silicon) | `opencode-desktop-mac-arm64.dmg`   |
-| macOS (Intel)         | `opencode-desktop-mac-x64.dmg`     |
-| Windows               | `opencode-desktop-win-x64.exe`     |
-| Linux                 | `.deb`, `.rpm`, or `.AppImage`     |
-
-```bash
-# macOS (Homebrew)
-brew install --cask opencode-desktop
-```
-
-#### Installation Directory
-
-The install script installs OpenCode to `$HOME/.opencode/bin`.
-
-### Agents
-
-OpenCode includes two built-in agents you can switch between with the `Tab` key.
-
-- **build** - Default, full-access agent for development work
-- **plan** - Read-only agent for analysis and code exploration
-  - Denies file edits by default
-  - Asks permission before running bash commands
-  - Ideal for exploring unfamiliar codebases or planning changes
-
-Also included is a **general** subagent for complex searches and multistep tasks.
-This is used internally and can be invoked using `@general` in messages.
-
-Learn more about [agents](https://opencode.ai/docs/agents).
-
-### Documentation
-
-For more info on how to configure OpenCode, [**head over to our docs**](https://opencode.ai/docs).
-
-### Contributing
-
-If you're interested in contributing to OpenCode, please read our [contributing docs](./CONTRIBUTING.md) before submitting a pull request.
-
-### Building on OpenCode
-
-If you are working on a project that's related to OpenCode and is using "opencode" as part of its name, for example "opencode-dashboard" or "opencode-mobile", please add a note to your README to clarify that it is not built by the OpenCode team and is not affiliated with us in any way.
-
----
-
-**Join our community** [Discord](https://discord.gg/opencode) | [X.com](https://x.com/opencode)
+Licensed under the MIT License (see [LICENSE](LICENSE)). Derived from OpenCode, Copyright (c) 2025 opencode.
