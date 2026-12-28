@@ -1,3 +1,13 @@
+# AI Studio
+
+> **直接下載使用（免安裝）→ [Releases · v2.4.4](https://github.com/houzengtao/ai-studio/releases/latest)**
+>
+> - Windows x64：`AI-Studio-2.4.4-win-x64-portable.zip`（解壓後執行 `AI Studio.exe`）
+> - macOS Apple Silicon：`AI-Studio-mac-arm64.dmg`
+> - macOS Intel：`AI-Studio-mac-x64.dmg`
+
+---
+
 <p align="center">
   <a href="https://opencode.ai">
     <picture>
