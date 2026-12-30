@@ -26,6 +26,7 @@
 ## 特點
 
 - 保留 OpenCode 完整的 AI 編程能力：對話、程式碼編輯、終端、檔案操作、多模型供應商
+- 模型選擇預設只列出免費模型；可透過「Connect provider → Custom OpenAI-compatible provider」自行添加任何 OpenAI 相容端點（Ollama、vLLM、LM Studio 等）
 - 介面與品牌改為 **AI Studio**（視窗標題、圖示、背景圖文字均為 AI Studio / HKBU）
 - **已移除自動更新與賬戶登入**，不會自動連網更新，亦無需登入即可使用
 - 介面精簡：設定只保留常用項目；主頁「Help」改為「About」，顯示技術支持資訊
@@ -50,6 +51,8 @@
 ## English
 
 **AI Studio** is a desktop AI coding assistant forked from [OpenCode](https://github.com/anomalyco/opencode) (MIT), rebranded with HKBU identity. Auto-update and account sign-in have been removed.
+
+The model picker lists free models by default, and any OpenAI-compatible endpoint (Ollama, vLLM, LM Studio, …) can be added via **Connect provider → Custom OpenAI-compatible provider**.
 
 Download the ready-to-use builds from the [latest release](https://github.com/houzengtao/ai-studio/releases/latest):
 
