@@ -1,10 +1,10 @@
 [Desktop Entry]
-Name=OpenCode
-Exec=/opt/OpenCode/ai.opencode %U
+Name=AI Studio
+Exec=/opt/AI Studio/hk.edu.hkbu.aistudio %U
 Terminal=false
 Type=Application
-Icon=ai.opencode
-StartupWMClass=ai.opencode.desktop
+Icon=hk.edu.hkbu.aistudio
+StartupWMClass=hk.edu.hkbu.aistudio.dev
 NoDisplay=true
-Comment=Open source AI coding agent
+Comment=AI Studio desktop AI coding assistant
 Categories=Development;

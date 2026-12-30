@@ -31,3 +31,29 @@ export function useConfiguredModel() {
 
   return Object.assign(model, { ready: () => documents() !== undefined })
 }
+
+/**
+ * Provider ids the user configured in `providers` (for example through the custom OpenAI-compatible provider form).
+ * The model picker lists their models alongside the free group, while built-in paid providers stay hidden.
+ */
+export function useConfiguredProviders() {
+  const data = useData()
+  const location = useWorkspaceLocation()
+  const server = useServerSDK()
+  createEffect(
+    on(
+      () => [location().directory, server.connection.status()] as const,
+      ([directory]) => {
+        void data.location.config.sync({ directory }).catch(() => undefined)
+      },
+    ),
+  )
+  return createMemo(() => {
+    const ids = new Set<string>()
+    for (const entry of data.location.config.list({ directory: location().directory }) ?? []) {
+      if (entry.type !== "document") continue
+      for (const id of Object.keys(entry.info.providers ?? {})) ids.add(id)
+    }
+    return ids
+  })
+}

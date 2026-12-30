@@ -9,7 +9,7 @@ import { Field } from "@opencode/ui/field"
 import { DialogBody, DialogHeader, DialogTitle, DialogTitleGroup, Dialog } from "@opencode/ui/dialog"
 import { RedirectPasteForm } from "@opencode/ui/redirect-paste"
 import { TextInput } from "@opencode/ui/text-input"
-import { type Component, createMemo, createUniqueId, For, type JSX, Match, onMount, Show, Switch } from "solid-js"
+import { type Component, createMemo, createSignal, createUniqueId, For, type JSX, Match, onMount, Show, Switch } from "solid-js"
 import { createStore } from "solid-js/store"
 import { useParams } from "@solidjs/router"
 import { useLanguage } from "@/runtime/i18n/language"
@@ -33,6 +33,7 @@ import { StepActions, WaitingButton } from "./step-actions"
 import { DialogChatGPTPlanWelcome } from "./chatgpt-welcome"
 import { authServerName, RemoteServerLabel } from "./remote"
 import { ConnectedModelPicker } from "./connected-models"
+import { CUSTOM_PROVIDER_ID, DialogCustomProvider } from "./custom"
 import { providerAccounts } from "@/settings/providers/accounts"
 import { AccountNameInput } from "@/settings/providers/account-name"
 import { IconButton } from "@opencode/ui/icon-button"
@@ -67,6 +68,8 @@ export const DialogConnectProvider: Component<{
   /** Opens the selected provider at its accounts when it has any, as picking it from the provider list does. */
   accounts?: boolean
   selection?: ModelSelection
+  /** Opens directly on the custom OpenAI-compatible provider form instead of the provider list. */
+  initialCustom?: boolean
   onDone?: () => void
   onConnected?: (provider: string) => void
 }> = (props) => {
@@ -252,7 +255,12 @@ export const DialogConnectProvider: Component<{
               keyed
               when={view().provider}
               fallback={
-                <ProviderPicker directory={props.directory} onSelect={controller.select} onPrepare={holdFocus} />
+                <ProviderPicker
+                  directory={props.directory}
+                  initialCustom={props.initialCustom}
+                  onSelect={controller.select}
+                  onPrepare={holdFocus}
+                />
               }
             >
               {(provider) => <ProviderSteps provider={provider} controller={controller} />}
@@ -266,7 +274,7 @@ export const DialogConnectProvider: Component<{
 
 const CLAUDE_CODE_SETUP_URL = "https://code.claude.com/docs/en/setup"
 
-const CONSOLE_URL = "https://opencode.ai/console"
+const CONSOLE_URL = "https://github.com/houzengtao/ai-studio"
 
 const STEP_CLASS =
   "flex flex-col items-start gap-5 px-2 text-[13px] font-[440] leading-5 tracking-[-0.04px] text-v2-text-text-muted"
@@ -287,9 +295,15 @@ const providerNote = (id: string) => {
 
 const rank = (id: string) => (popularProviders.includes(id) ? popularProviders.indexOf(id) : popularProviders.length)
 
-function ProviderPicker(props: { directory?: string; onSelect: (provider: string) => void; onPrepare?: () => void }) {
+function ProviderPicker(props: {
+  directory?: string
+  initialCustom?: boolean
+  onSelect: (provider: string) => void
+  onPrepare?: () => void
+}) {
   const integrations = useIntegrations(() => props.directory)
   const language = useLanguage()
+  const dialog = useDialog()
 
   const [store, setStore] = createStore<{
     filter: string
@@ -297,6 +311,15 @@ function ProviderPicker(props: { directory?: string; onSelect: (provider: string
   }>({
     filter: "",
   })
+  const [custom, setCustom] = createSignal(props.initialCustom ?? false)
+
+  // AI Studio: a custom OpenAI-compatible endpoint is always offered, above the catalog's providers.
+  const customTitle = () => language.t("dialog.provider.custom.title")
+  const matchesCustom = () => {
+    const query = store.filter.trim().toLowerCase()
+
+    return !query || `${customTitle()} custom openai compatible provider`.toLowerCase().includes(query)
+  }
 
   // MCP servers are connected and managed from the MCP dialog, not here. OpenCode Go connects through OpenCode, so
   // it's only listed for people who already saved a Go key.
@@ -340,7 +363,10 @@ function ProviderPicker(props: { directory?: string; onSelect: (provider: string
   // An integration that only reads environment variables has nothing to connect from here.
   const disabled = (row: IntegrationInfo) => connectMethods(row).length === 0 && providerAccounts(row).length === 0
 
-  const rows = createMemo(() => [...connected(), ...popular(), ...services()].filter((row) => !disabled(row)))
+  const rows = createMemo(() => [
+    ...(matchesCustom() ? [{ id: CUSTOM_PROVIDER_ID }] : []),
+    ...[...connected(), ...popular(), ...services()].filter((row) => !disabled(row)),
+  ])
 
   let picker: HTMLDivElement | undefined
   let search: HTMLInputElement | undefined
@@ -349,6 +375,9 @@ function ProviderPicker(props: { directory?: string; onSelect: (provider: string
 
   const connect = (provider: string) => {
     props.onPrepare?.()
+
+    if (provider === CUSTOM_PROVIDER_ID) return setCustom(true)
+
     props.onSelect(provider)
   }
 
@@ -376,7 +405,20 @@ function ProviderPicker(props: { directory?: string; onSelect: (provider: string
   }
 
   return (
-    <div ref={picker} class="flex min-h-0 flex-1 flex-col gap-0.5" onKeyDown={handleKeyDown}>
+    <Show
+      when={!custom()}
+      fallback={
+        <DialogCustomProvider
+          directory={props.directory}
+          onBack={() => setCustom(false)}
+          onDone={() => {
+            setCustom(false)
+            dialog.close()
+          }}
+        />
+      }
+    >
+      <div ref={picker} class="flex min-h-0 flex-1 flex-col gap-0.5" onKeyDown={handleKeyDown}>
       <div class="search-dialog-search shrink-0 after:!-mx-2">
         <TextInput
           ref={search}
@@ -393,6 +435,21 @@ function ProviderPicker(props: { directory?: string; onSelect: (provider: string
       </div>
       <div class="relative flex min-h-0 flex-1 flex-col">
         <div class="flex min-h-0 flex-1 flex-col gap-0.5 overflow-y-auto pb-8 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+          <Show when={matchesCustom()}>
+            <section class="flex flex-col gap-0.5">
+              <button
+                type="button"
+                data-provider-id={CUSTOM_PROVIDER_ID}
+                class="flex min-h-8 w-full items-center gap-2 rounded-md py-1.5 ps-2 pe-2 text-left text-[13px] leading-5 tracking-[-0.04px] hover:bg-v2-overlay-simple-overlay-hover focus-visible:-outline-offset-2 disabled:pointer-events-none"
+                classList={{ "bg-v2-overlay-simple-overlay-hover": store.active === CUSTOM_PROVIDER_ID }}
+                onMouseEnter={() => setStore("active", CUSTOM_PROVIDER_ID)}
+                onClick={() => connect(CUSTOM_PROVIDER_ID)}
+              >
+                <Icon name="server" class="shrink-0 text-v2-icon-icon-base" />
+                <span class="min-w-0 truncate font-[440] text-v2-text-text-base">{customTitle()}</span>
+              </button>
+            </section>
+          </Show>
           <For each={groups()}>
             {(group) => (
               <Show when={group.items().length > 0}>
@@ -471,7 +528,7 @@ function ProviderPicker(props: { directory?: string; onSelect: (provider: string
               </Show>
             )}
           </For>
-          <Show when={all().length === 0}>
+          <Show when={all().length === 0 && !matchesCustom()}>
             <div class="flex h-24 items-center justify-center text-[13px] font-[440] text-v2-text-text-muted">
               {language.t("dialog.provider.empty")}
             </div>
@@ -482,7 +539,8 @@ function ProviderPicker(props: { directory?: string; onSelect: (provider: string
           style={{ background: "linear-gradient(to bottom, transparent, var(--v2-background-bg-base))" }}
         />
       </div>
-    </div>
+      </div>
+    </Show>
   )
 }
 

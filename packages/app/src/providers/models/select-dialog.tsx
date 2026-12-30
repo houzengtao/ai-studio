@@ -19,6 +19,7 @@ import {
 import { createStore } from "solid-js/store"
 import { useLocal, type ModelSelection } from "@/providers/models/selection"
 import { isFreeModel } from "@/providers/models/models"
+import { useConfiguredProviders } from "@/providers/models/configured"
 import { useDialog } from "@opencode/ui/context/dialog"
 import { popularProviders } from "@/providers/catalog/providers"
 import { Button } from "@opencode/ui/button"
@@ -492,13 +493,16 @@ function createModelSelectorController(input: {
   onSelect: () => void
 }) {
   const model = input.model ?? useLocal().model
+  const configuredProviders = useConfiguredProviders()
   const visible = (item: ModelItem) => model.visible({ modelID: item.id, providerID: item.provider.id })
   const inProvider = (item: ModelItem) => !input.provider() || item.provider.id === input.provider()
+  // AI Studio: the picker lists the free models plus the providers the user added themselves.
+  const listed = (item: ModelItem) => isFreeModel(item) || configuredProviders().has(item.provider.id)
 
   const allModels = createMemo(() =>
     model
       .list()
-      .filter((item) => visible(item) && inProvider(item))
+      .filter((item) => visible(item) && inProvider(item) && listed(item))
       .toSorted((a, b) => a.name.localeCompare(b.name)),
   )
 

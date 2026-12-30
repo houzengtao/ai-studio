@@ -39,7 +39,7 @@ const testFixtureInput = [
   "e2e/utils/windows-menu.html",
 ]
 
-const build: UserConfig["build"] = { assetsDir: "_assets", target: "esnext", sourcemap: true }
+const build: UserConfig["build"] = { assetsDir: "_assets", target: "esnext", sourcemap: false }
 
 if (process.env.VITE_OPENCODE_TEST_FIXTURES === "1") build.rolldownOptions = { input: testFixtureInput }
 

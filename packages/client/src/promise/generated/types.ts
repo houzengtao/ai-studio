@@ -5387,6 +5387,32 @@ export type ConfigShellsOutput = Array<ConfigShellOption>
 export type ExperimentalConfigUpdateInput = {
   readonly shell?: string | null | undefined
   readonly agents?: { readonly title?: { readonly model?: string | null } } | undefined
+  readonly providers?:
+    | {
+        readonly [x: string]:
+          | {
+              readonly canonical?: string
+              readonly name?: string
+              readonly env?: Array<string>
+              readonly package?: string
+              readonly settings?: ConfigProviderSettings
+              readonly headers?: { [x: string]: string }
+              readonly body?: { [x: string]: JsonValue }
+              readonly models?: {
+                readonly [x: string]: {
+                  readonly modelID?: string
+                  readonly name?: string
+                  readonly package?: string
+                  readonly settings?: ConfigModelSettings
+                  readonly disabled?: boolean
+                  readonly limit?: { readonly context?: number; readonly input?: number; readonly output?: number }
+                }
+              }
+            }
+          | null
+          | undefined
+      }
+    | undefined
 }
 
 export type ExperimentalConfigUpdateOutput = void

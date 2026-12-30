@@ -348,7 +348,7 @@ export const make = Effect.fn("PluginHost.make")(function* (plugin: Pick<Interfa
             sessionID: session.id,
             directory: session.location.directory,
             time: yield* Clock.currentTimeMillis,
-            title: input.title ?? (session.title || "OpenCode"),
+            title: input.title ?? (session.title || "AI Studio"),
             body: input.body,
             data: {},
             attention: input.attention ?? false,

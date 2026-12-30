@@ -613,9 +613,24 @@ export function configured(options?: Options) {
 export const node = configured()
 
 function applyPatch(text: string, patch: Patch) {
-  const withShell = patch.shell !== undefined ? editConfigJson(text, ["shell"], patch.shell ?? undefined) : text
-  if (patch.agents?.title?.model === undefined) return withShell
-  return applyTitleModelPatch(withShell, patch.agents.title.model)
+  let next = patch.shell !== undefined ? editConfigJson(text, ["shell"], patch.shell ?? undefined) : text
+  // AI Studio: configured providers are written one entry at a time so other providers and their formatting stay intact.
+  if (patch.providers !== undefined && Object.keys(patch.providers).length > 0) {
+    for (const [id, provider] of Object.entries(patch.providers)) {
+      next = editConfigJson(next, ["providers", id], provider ?? undefined)
+    }
+    next = pruneEmptyProviders(next)
+  }
+  if (patch.agents?.title?.model === undefined) return next
+  return applyTitleModelPatch(next, patch.agents.title.model)
+}
+
+function pruneEmptyProviders(text: string) {
+  const parsed: unknown = parse(text, [], { allowTrailingComma: true })
+  if (!isRecord(parsed)) return text
+  const providers = parsed.providers
+  if (!isRecord(providers) || Object.keys(providers).length > 0) return text
+  return editConfigJson(text, ["providers"], undefined)
 }
 
 function applyTitleModelPatch(text: string, model: string | null) {

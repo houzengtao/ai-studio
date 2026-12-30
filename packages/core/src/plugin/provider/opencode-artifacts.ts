@@ -89,7 +89,7 @@ export const make = Effect.fnUntraced(function* (ctx: Context, http: HttpClient.
 
     editor.add({
       id: providerID,
-      name: "OpenCode Console",
+      name: "AI Studio Console",
       capabilities: ["static"],
       prompt:
         "Artifacts are private pages the workspace's members open and comment on inside OpenCode Console. Each needs an index.html." +

@@ -41,12 +41,17 @@ export const DialogSelectModelUnpaid: Component<{ model?: ModelState }> = (props
 
   const freeModels = createMemo(() => model.list().filter(isFreeModel))
 
-  const openProviders = (provider?: string) => {
+  const openProviders = (provider?: string, custom?: boolean) => {
     void import("@/providers/connect/dialog").then((x) => {
       const controller = x.useProviderConnectController()
-      controller.select(provider)
+      if (provider && !custom) controller.select(provider)
       void dialog.show(() => (
-        <x.DialogConnectProvider controller={controller} directory={directory()} selection={model} />
+        <x.DialogConnectProvider
+          controller={controller}
+          directory={directory()}
+          selection={model}
+          initialCustom={custom}
+        />
       ))
     })
   }
@@ -181,6 +186,24 @@ export const DialogSelectModelUnpaid: Component<{ model?: ModelState }> = (props
                       </button>
                     )}
                   </For>
+                  <button
+                    type="button"
+                    data-provider-id="custom"
+                    class="col-span-full flex min-h-11 w-full scroll-my-3.5 flex-row items-start gap-2 rounded-md bg-v2-background-bg-base px-3 py-2.5 text-left text-[13px] font-[530] leading-5 tracking-[-0.04px] text-v2-text-text-base [font-family:var(--v2-font-family-sans)] [font-variation-settings:'slnt'_0] hover:bg-v2-background-bg-layer-01"
+                    classList={{
+                      "border-[0.5px] border-transparent shadow-[var(--v2-elevation-raised)]": theme.mode() !== "dark",
+                      "shadow-[inset_0_0_0_0.5px_var(--v2-border-border-strong)]": theme.mode() === "dark",
+                    }}
+                    onClick={() => openProviders(undefined, true)}
+                  >
+                    <Icon name="server" class="mt-0.5 size-4 shrink-0 text-v2-icon-icon-base" />
+                    <span class="flex min-w-0 flex-col">
+                      <span class="truncate">{language.t("dialog.provider.custom.title")}</span>
+                      <span class="truncate font-[440] text-v2-text-text-muted">
+                        {language.t("dialog.provider.custom.description")}
+                      </span>
+                    </span>
+                  </button>
                   <button
                     type="button"
                     class="col-span-full flex h-8 w-full scroll-my-3.5 items-center justify-start rounded-md px-3 text-left text-[13px] font-[440] leading-5 tracking-[-0.04px] text-v2-text-text-muted [font-family:var(--v2-font-family-sans)] [font-variation-settings:'slnt'_0] hover:bg-v2-overlay-simple-overlay-hover focus-visible:-outline-offset-2"

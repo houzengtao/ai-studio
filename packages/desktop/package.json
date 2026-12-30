@@ -4,10 +4,10 @@
   "version": "2.4.4",
   "type": "module",
   "license": "MIT",
-  "homepage": "https://opencode.ai",
+  "homepage": "https://github.com/houzengtao/ai-studio",
   "author": {
-    "name": "OpenCode",
-    "email": "hello@opencode.ai"
+    "name": "HKBU AI Studio",
+    "email": "tomhou@hkbu.edu.hk"
   },
   "scripts": {
     "typecheck": "bun check --no-script -b",

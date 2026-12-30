@@ -8,10 +8,12 @@ export function OpenCodeLogo(props: { class?: string }) {
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
     >
-      <g transform="translate(1.2 1.2) scale(0.85)">
-        <path opacity="0.2" d="M11.1999 12.8H4.79993V6.40002H11.1999V12.8Z" fill="currentColor" />
-        <path d="M11.2 3.2H4.79998V12.8H11.2V3.2ZM14.4 16H1.59998V0H14.4V16Z" fill="currentColor" />
-      </g>
+      <rect x="1" y="1" width="14" height="14" rx="3.5" fill="currentColor" opacity="0.14" />
+      <path
+        d="M4.4 11.6 7.35 4.4h1.3l2.95 7.2h-1.5l-.62-1.62H6.52L5.9 11.6H4.4Zm2.5-2.86h1.2L7.5 6.68 6.9 8.74Z"
+        fill="currentColor"
+      />
+      <rect x="10.35" y="4.4" width="1.45" height="7.2" rx="0.4" fill="currentColor" />
     </svg>
   )
 }
