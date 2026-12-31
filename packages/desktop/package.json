@@ -6,8 +6,8 @@
   "license": "MIT",
   "homepage": "https://github.com/houzengtao/ai-studio",
   "author": {
-    "name": "HKBU AI Studio",
-    "email": "tomhou@hkbu.edu.hk"
+    "name": "HWZN AI Studio",
+    "email": "houzengtao2021@gmail.com"
   },
   "scripts": {
     "typecheck": "bun check --no-script -b",

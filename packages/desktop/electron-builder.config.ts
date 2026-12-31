@@ -42,9 +42,9 @@ function resolveChannel() {
 }
 
 const APP_IDS = {
-  dev: "hk.edu.hkbu.aistudio.dev",
-  beta: "hk.edu.hkbu.aistudio.beta",
-  prod: "hk.edu.hkbu.aistudio",
+  dev: "org.hwzn.aistudio.dev",
+  beta: "org.hwzn.aistudio.beta",
+  prod: "org.hwzn.aistudio",
 } as const
 
 // libappimage (used by AppImageLauncher) resolves the .desktop entry inside an

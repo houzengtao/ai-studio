@@ -1,10 +1,10 @@
 {
   "groups": [
     {
-      "name": "OpenCode",
+      "name": "AI Studio",
       "layers": [
         {
-          "name": "OpenCode",
+          "name": "AI Studio",
           "image-name": "icon.png",
           "glass": false
         }

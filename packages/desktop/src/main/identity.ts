@@ -10,22 +10,22 @@ const appNames: Record<Channel, string> = {
 }
 
 const appIDs: Record<Channel, string> = {
-  local: "hk.edu.hkbu.aistudio.dev",
-  dev: "hk.edu.hkbu.aistudio.dev",
-  beta: "hk.edu.hkbu.aistudio.beta",
-  prod: "hk.edu.hkbu.aistudio",
+  local: "org.hwzn.aistudio.dev",
+  dev: "org.hwzn.aistudio.dev",
+  beta: "org.hwzn.aistudio.beta",
+  prod: "org.hwzn.aistudio",
 }
 
 // Unpackaged dev runs keep the dev profile directory (`appID`), but use a separate Windows
 // AppUserModelID: Electron writes a Start Menu `Electron.lnk` with the active AUMID on the first
 // toast, which would otherwise shadow the installed AI Studio shortcut and route its toast
 // clicks to bare `electron.exe`.
-const LOCAL_APP_USER_MODEL_ID = "hk.edu.hkbu.aistudio.local"
+const LOCAL_APP_USER_MODEL_ID = "org.hwzn.aistudio.local"
 
 export function resolveIdentity(channel: Channel, packaged: boolean) {
   return {
     appName: packaged ? appNames[channel] : "AI Studio",
-    appID: packaged ? appIDs[channel] : "hk.edu.hkbu.aistudio.dev",
+    appID: packaged ? appIDs[channel] : "org.hwzn.aistudio.dev",
     appUserModelID: packaged ? appIDs[channel] : LOCAL_APP_USER_MODEL_ID,
   }
 }

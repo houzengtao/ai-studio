@@ -15,7 +15,6 @@ export function DialogAboutSupport() {
               <div>技術支持：Tom HOU</div>
               <div>網址：blog.hwzngroup.org</div>
               <div>聯係方式：houzengtao2021@gmail.com</div>
-              <div>　　　　　tomhou@hkbu.edu.hk</div>
             </div>
           }
         />

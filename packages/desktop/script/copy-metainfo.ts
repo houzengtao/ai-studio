@@ -4,7 +4,7 @@ const arg = process.argv[2]
 
 const channel = arg === "dev" || arg === "beta" || arg === "prod" ? arg : resolveChannel()
 
-const appId = channel === "prod" ? "hk.edu.hkbu.aistudio" : `hk.edu.hkbu.aistudio.${channel}`
+const appId = channel === "prod" ? "org.hwzn.aistudio" : `org.hwzn.aistudio.${channel}`
 
 const productName = channel === "prod" ? "AI Studio" : `AI Studio ${channel.charAt(0).toUpperCase() + channel.slice(1)}`
 
@@ -20,8 +20,8 @@ const xml = `<?xml version="1.0" encoding="UTF-8"?>
   <name>${productName}</name>
   <summary>${summary}</summary>
 
-  <developer id="hk.edu.hkbu">
-    <name>HKBU</name>
+  <developer id="org.hwzn">
+    <name>HWZN</name>
   </developer>
 
   <description>

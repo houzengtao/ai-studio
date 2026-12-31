@@ -1,10 +1,10 @@
 [Desktop Entry]
 Name=AI Studio
-Exec=/opt/AI Studio/hk.edu.hkbu.aistudio %U
+Exec=/opt/AI Studio/org.hwzn.aistudio %U
 Terminal=false
 Type=Application
-Icon=hk.edu.hkbu.aistudio
-StartupWMClass=hk.edu.hkbu.aistudio.dev
+Icon=org.hwzn.aistudio
+StartupWMClass=org.hwzn.aistudio.dev
 NoDisplay=true
 Comment=AI Studio desktop AI coding assistant
 Categories=Development;
