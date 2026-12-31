@@ -17,6 +17,7 @@
 ### 首次啟動提示
 
 - **Windows**：若 SmartScreen 提示「Windows 已保護您的電腦」，點「更多資訊」→「仍要執行」。
+  - 若解壓後雙擊無反應（常見於用沙盒／商店版解壓工具解壓，目錄被加上 AppContainer 權限）：在終端機執行 `icacls "<解壓目錄>\AI Studio" /grant *S-1-15-2-1:(OI)(CI)(RX)`，或改用 Windows 內建「解壓縮全部」／7-Zip 重新解壓。
 - **macOS**：本版為 ad-hoc 簽名、未經 Apple 公證，首次開啟請右鍵 →「打開」；或於終端機執行：
 
   ```bash
@@ -59,6 +60,8 @@ Download the ready-to-use builds from the [latest release](https://github.com/ho
 - Windows x64 (portable): `AI-Studio-2.4.4-win-x64-portable.zip` — unzip and run `AI Studio.exe`
 - macOS Apple Silicon: `AI-Studio-mac-arm64.dmg` / `.zip`
 - macOS Intel: `AI-Studio-mac-x64.dmg` / `.zip`
+
+If the Windows app does not start after extracting with a sandboxed/store unzip tool, run `icacls "<extracted folder>\AI Studio" /grant *S-1-15-2-1:(OI)(CI)(RX)` or re-extract with Windows Explorer / 7-Zip.
 
 The macOS builds are ad-hoc signed and not notarized; right-click → Open on first launch, or run `xattr -dr com.apple.quarantine "/Applications/AI Studio.app"`.
 
